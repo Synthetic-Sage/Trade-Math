@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Position Sizing Calculator | TradeMath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { navy: '#003366', profit: '#22C55E', loss: '#EF4444' }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Decorative background lines -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="deco-line deco-line-h top-[20%]"></div>
+        <div class="deco-line deco-line-v left-[15%]"></div>
+        <div class="deco-line deco-line-v left-[85%]"></div>
+    </div>
+
+    <nav class="glass-card !rounded-none !border-x-0 !border-t-0 z-50 sticky top-0">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative">
+            <a href="index.html" class="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg transform rotate-12 shadow-lg shadow-blue-500/50"></div>
+                TradeMath
+            </a>
+            <div class="hidden md:flex gap-8 font-semibold text-sm">
+                <a href="brokerage-calculator.html" class="hover:text-blue-400 transition-colors">Brokerage</a>
+                <a href="cagr-calculator.html" class="hover:text-blue-400 transition-colors">CAGR</a>
+                <a href="position-sizing-calculator.html" class="text-blue-400">Position Sizing</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow z-10 max-w-7xl mx-auto px-6 py-12 w-full flex flex-col lg:flex-row gap-12">
+        <!-- Inputs Column -->
+        <section class="flex-1">
+            <a href="index.html" class="inline-flex items-center text-slate-400 hover:text-white mb-8 transition-colors font-semibold"><svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg> Back to Dashboard</a>
+            
+            <h1 class="text-4xl font-black mb-2 drop-shadow-lg text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-white">Position Sizing</h1>
+            <p class="text-slate-400 mb-8 font-light">Strict risk management. Know exactly how many shares to buy.</p>
+            
+            <div class="glass-card p-8 glowing-border" style="box-shadow: 0 0 15px rgba(168, 85, 247, 0.2), inset 0 0 10px rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3);">
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-slate-300">Account Capital (₹)</label>
+                        <input type="number" id="capital" class="input-3d text-2xl font-bold" value="500000" placeholder="500000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-slate-300">Risk Per Trade (%)</label>
+                        <input type="number" id="risk-pct" class="input-3d text-2xl font-bold" value="1" step="0.1" placeholder="1.0">
+                    </div>
+                    <div class="pt-4 border-t border-slate-700"></div>
+                    <div class="flex gap-4">
+                        <div class="flex-1">
+                            <label class="block text-sm font-semibold mb-2 text-slate-300">Entry Price (₹)</label>
+                            <input type="number" id="entry" class="input-3d text-2xl font-bold" value="150" placeholder="0">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-sm font-semibold mb-2 text-slate-300">Stop Loss (₹)</label>
+                            <input type="number" id="stop" class="input-3d text-2xl font-bold" value="145" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Outputs Column -->
+        <section class="flex-1">
+            <div class="glass-card p-8 mt-16 sticky top-28 border-t-4 border-t-purple-500">
+                <h2 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-4">Trade Plan</h2>
+                
+                <div class="bg-slate-900 rounded-xl p-6 shadow-inner border border-slate-800 text-center relative overflow-hidden mb-6">
+                    <p class="text-slate-400 font-semibold mb-2 text-sm uppercase tracking-wider">Shares to Buy (Quantity)</p>
+                    <p id="quantity-val" class="text-5xl font-black text-purple-400 drop-shadow-[0_0_15px_rgba(192,132,252,0.4)]">0</p>
+                </div>
+
+                <div class="space-y-4 mb-8 text-sm font-medium">
+                    <div class="flex justify-between items-center"><span class="text-slate-400">Max Risk Amount</span><span id="risk-amount" class="font-bold text-loss">₹0.00</span></div>
+                    <div class="flex justify-between items-center"><span class="text-slate-400">Total Position Size</span><span id="position-size" class="font-bold text-slate-300">₹0.00</span></div>
+                    <div class="flex justify-between items-center"><span class="text-slate-400">Capital Utilized</span><span id="capital-utilized" class="font-bold text-slate-300">0%</span></div>
+                    <div class="flex justify-between items-center"><span class="text-slate-400">Stop Loss %</span><span id="stop-pct" class="font-bold text-slate-300">0%</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-800 bg-slate-900/80 backdrop-blur-md z-50 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-8 text-center text-slate-500 font-semibold text-sm flex justify-between items-center">
+            <p>&copy; 2026 TradeMath Terminal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const formatCurrency = (val) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(val);
+
+        function calculate() {
+            const capital = parseFloat(document.getElementById('capital').value) || 0;
+            const riskPct = parseFloat(document.getElementById('risk-pct').value) || 0;
+            const entry = parseFloat(document.getElementById('entry').value) || 0;
+            const stop = parseFloat(document.getElementById('stop').value) || 0;
+
+            if (capital > 0 && entry > 0 && stop > 0 && entry !== stop) {
+                const maxRiskAmount = capital * (riskPct / 100);
+                const riskPerShare = Math.abs(entry - stop);
+                
+                // Position Sizing Formula
+                let qty = Math.floor(maxRiskAmount / riskPerShare);
+                
+                // Check if position size exceeds capital
+                const maxQtyPossible = Math.floor(capital / entry);
+                if(qty > maxQtyPossible) {
+                    qty = maxQtyPossible;
+                }
+
+                const positionSize = qty * entry;
+                const utilized = (positionSize / capital) * 100;
+                const stopPct = (riskPerShare / entry) * 100;
+
+                document.getElementById('quantity-val').innerText = qty;
+                document.getElementById('risk-amount').innerText = formatCurrency(maxRiskAmount);
+                document.getElementById('position-size').innerText = formatCurrency(positionSize);
+                document.getElementById('capital-utilized').innerText = utilized.toFixed(2) + '%';
+                document.getElementById('stop-pct').innerText = stopPct.toFixed(2) + '%';
+            } else {
+                document.getElementById('quantity-val').innerText = '0';
+                document.getElementById('risk-amount').innerText = '₹0.00';
+                document.getElementById('position-size').innerText = '₹0.00';
+                document.getElementById('capital-utilized').innerText = '0%';
+                document.getElementById('stop-pct').innerText = '0%';
+            }
+        }
+
+        ['capital', 'risk-pct', 'entry', 'stop'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        calculate();
+    </script>
+</body>
+</html>
