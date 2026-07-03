@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk-Reward Ratio | TradeMath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { navy: '#003366', profit: '#22C55E', loss: '#EF4444' }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="deco-line deco-line-h top-[20%]"></div>
+        <div class="deco-line deco-line-v left-[15%]"></div>
+        <div class="deco-line deco-line-v left-[85%]"></div>
+    </div>
+    <nav class="glass-card !rounded-none !border-x-0 !border-t-0 z-50 sticky top-0">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative">
+            <a href="index.html" class="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
+                <div class="w-8 h-8 bg-amber-600 rounded-lg transform rotate-12 shadow-lg shadow-amber-500/50"></div>
+                TradeMath
+            </a>
+            <div class="hidden md:flex gap-8 font-semibold text-sm">
+                <a href="brokerage-calculator.html" class="hover:text-amber-400 transition-colors">Brokerage</a>
+                <a href="cagr-calculator.html" class="hover:text-amber-400 transition-colors">CAGR</a>
+                <a href="position-sizing-calculator.html" class="hover:text-amber-400 transition-colors">Position Sizing</a>
+            </div>
+        </div>
+    </nav>
+    <main class="flex-grow z-10 max-w-7xl mx-auto px-6 py-12 w-full flex flex-col lg:flex-row gap-12">
+        <section class="flex-1">
+            <a href="index.html" class="inline-flex items-center text-slate-400 hover:text-white mb-8 transition-colors font-semibold"><svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg> Back to Dashboard</a>
+            <h1 class="text-4xl font-black mb-2 drop-shadow-lg text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-white">Risk-Reward Ratio</h1>
+            <p class="text-slate-400 mb-8 font-light">Analyze the potential ratio of a trade setup.</p>
+            <div class="glass-card p-8 glowing-border border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
+                <div class="space-y-6">
+                    
+            <div><label class="block text-sm font-semibold mb-2 text-slate-300">Entry Price</label><input type="number" id="en" class="input-3d text-2xl font-bold generic-input" value="100"></div>
+            <div><label class="block text-sm font-semibold mb-2 text-slate-300">Target Price</label><input type="number" id="tg" class="input-3d text-2xl font-bold generic-input" value="110"></div>
+            <div><label class="block text-sm font-semibold mb-2 text-slate-300">Stop Loss</label><input type="number" id="sl" class="input-3d text-2xl font-bold generic-input" value="95"></div>
+        
+                </div>
+            </div>
+        </section>
+        <section class="flex-1">
+            <div class="glass-card p-8 mt-16 sticky top-28 border-t-4 border-t-amber-500">
+                <h2 class="text-2xl font-bold mb-6 text-white border-b border-zinc-800 pb-4">Results Summary</h2>
+                
+            <div class="bg-zinc-900 rounded-xl p-6 shadow-inner text-center"><p class="text-slate-400 text-sm">Risk : Reward Ratio</p><p id="rr" class="text-4xl font-black text-amber-400">1 : 0</p></div>
+        
+            </div>
+        </section>
+    </main>
+    <footer class="border-t border-zinc-800 bg-zinc-950/80 backdrop-blur-md z-50 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs font-semibold">
+                <p>&copy; 2026 TradeMath Terminal. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">Not SEBI Registered. For educational purposes only. Not financial advice.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script type="module">
+        const formatCurrency = (val) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(val);
+        
+            function calculate() {
+                const en = parseFloat(document.getElementById('en').value) || 0;
+                const tg = parseFloat(document.getElementById('tg').value) || 0;
+                const sl = parseFloat(document.getElementById('sl').value) || 0;
+                const risk = Math.abs(en - sl);
+                const reward = Math.abs(tg - en);
+                if(risk > 0) {
+                    const ratio = reward / risk;
+                    document.getElementById('rr').innerText = "1 : " + ratio.toFixed(2);
+                }
+            }
+            document.querySelectorAll('.generic-input').forEach(i=>i.addEventListener('input', calculate)); calculate();
+        
+    </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-slate-900 text-slate-100 font-sans antialiased;
+    @apply bg-zinc-950 text-slate-100 font-sans antialiased;
     /* Grid background to fulfill "many more lines" */
     background-image: 
       linear-gradient(to right, rgba(30, 41, 59, 0.5) 1px, transparent 1px),
@@ -16,7 +16,7 @@
 
 @layer components {
   .glass-card {
-    @apply bg-slate-800/60 backdrop-blur-md border border-slate-700/50 rounded-2xl shadow-2xl relative overflow-hidden;
+    @apply bg-zinc-900/60 backdrop-blur-md border border-zinc-800/50 rounded-2xl shadow-2xl relative overflow-hidden;
   }
   
   .glass-card::before {
@@ -30,13 +30,13 @@
 
   /* 3D element effects */
   .btn-3d {
-    @apply relative inline-flex items-center justify-center px-6 py-3 font-semibold text-white transition-all duration-200 bg-blue-600 rounded-xl outline-none overflow-hidden;
-    box-shadow: 0 4px 0 #1d4ed8, 0 10px 20px -2px rgba(37, 99, 235, 0.5);
+    @apply relative inline-flex items-center justify-center px-6 py-3 font-semibold text-white transition-all duration-200 bg-amber-600 rounded-xl outline-none overflow-hidden;
+    box-shadow: 0 4px 0 #d97706, 0 10px 20px -2px rgba(245, 158, 11, 0.5);
     transform: translateY(0);
   }
   
   .btn-3d:active {
-    box-shadow: 0 0px 0 #1d4ed8, 0 2px 4px -2px rgba(37, 99, 235, 0.5);
+    box-shadow: 0 0px 0 #d97706, 0 2px 4px -2px rgba(245, 158, 11, 0.5);
     transform: translateY(4px);
   }
 
@@ -52,12 +52,12 @@
   }
 
   .input-3d {
-    @apply w-full bg-slate-900 border-2 border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-all shadow-inner;
+    @apply w-full bg-zinc-950 border-2 border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 transition-all shadow-inner;
   }
 
   /* 3D Floating Graph Lines */
   .deco-line {
-    @apply absolute bg-gradient-to-r from-transparent via-blue-500/50 to-transparent pointer-events-none;
+    @apply absolute bg-gradient-to-r from-transparent via-amber-500/50 to-transparent pointer-events-none;
   }
   
   .deco-line-h {
@@ -65,11 +65,11 @@
   }
   
   .deco-line-v {
-    @apply w-[1px] h-full bg-gradient-to-b from-transparent via-blue-500/50 to-transparent;
+    @apply w-[1px] h-full bg-gradient-to-b from-transparent via-amber-500/50 to-transparent;
   }
   
   .glowing-border {
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3), inset 0 0 10px rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.3), inset 0 0 10px rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.5);
   }
 }

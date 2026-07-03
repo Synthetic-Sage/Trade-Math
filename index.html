@@ -18,7 +18,7 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        navy: '#003366',
+                        navy: '#18181B',
                         profit: '#22C55E',
                         loss: '#EF4444',
                     }
@@ -44,9 +44,9 @@
             position: absolute;
             width: 100px;
             height: 100px;
-            background: rgba(37, 99, 235, 0.1);
-            border: 2px solid rgba(37, 99, 235, 0.5);
-            box-shadow: inset 0 0 20px rgba(37, 99, 235, 0.2);
+            background: rgba(245, 158, 11, 0.1);
+            border: 2px solid rgba(245, 158, 11, 0.5);
+            box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.2);
         }
         .cube .front  { transform: translateZ(50px); }
         .cube .back   { transform: rotateY(180deg) translateZ(50px); }
@@ -61,7 +61,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+<body class="bg-zinc-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden">
 
     <!-- Decorative background lines -->
     <div class="fixed inset-0 pointer-events-none z-0">
@@ -74,13 +74,13 @@
     <nav class="glass-card !rounded-none !border-x-0 !border-t-0 z-50 sticky top-0">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative">
             <a href="index.html" class="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
-                <div class="w-8 h-8 bg-blue-600 rounded-lg transform rotate-12 shadow-lg shadow-blue-500/50"></div>
+                <div class="w-8 h-8 bg-amber-600 rounded-lg transform rotate-12 shadow-lg shadow-amber-500/50"></div>
                 TradeMath
             </a>
             <div class="hidden md:flex gap-8 font-semibold text-sm">
-                <a href="brokerage-calculator.html" class="hover:text-blue-400 transition-colors">Brokerage</a>
-                <a href="cagr-calculator.html" class="hover:text-blue-400 transition-colors">CAGR</a>
-                <a href="position-sizing-calculator.html" class="hover:text-blue-400 transition-colors">Position Sizing</a>
+                <a href="brokerage-calculator.html" class="hover:text-amber-400 transition-colors">Brokerage</a>
+                <a href="cagr-calculator.html" class="hover:text-amber-400 transition-colors">CAGR</a>
+                <a href="position-sizing-calculator.html" class="hover:text-amber-400 transition-colors">Position Sizing</a>
             </div>
         </div>
     </nav>
@@ -106,7 +106,7 @@
             <div class="relative z-10 max-w-4xl">
                 <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight tracking-tighter drop-shadow-2xl">
                     Master The <br/>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 glowing-text">Trade Math.</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-emerald-400 glowing-text">Trade Math.</span>
                 </h1>
                 <p class="text-xl md:text-2xl text-slate-400 mb-12 max-w-2xl mx-auto font-light">
                     Advanced financial calculators for day traders and investors. Precision analytics with zero compromise.
@@ -121,46 +121,178 @@
         <section id="calculators" class="max-w-7xl mx-auto px-6 py-24 relative">
             
             <!-- Grid connecting lines -->
-            <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-blue-500/20 -translate-x-1/2 hidden lg:block"></div>
-            <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-blue-500/20 -translate-y-1/2 hidden lg:block"></div>
+            <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-amber-500/20 -translate-x-1/2 hidden lg:block"></div>
+            <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-amber-500/20 -translate-y-1/2 hidden lg:block"></div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
-                
-                <!-- Card 1 -->
-                <div class="glass-card p-8 group hover:-translate-y-2 transition-transform duration-300 glowing-border">
-                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-500/30 transform group-hover:rotate-12 transition-transform">
-                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <h2 class="text-2xl font-bold mb-3 text-white">Brokerage & P&L</h2>
-                    <p class="text-slate-400 mb-8 h-12">Calculate exact intraday/delivery STT, charges, and break-even points.</p>
-                    <a href="brokerage-calculator.html" class="btn-3d-green w-full">Calculate P&L</a>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Brokerage & P&L</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate exact intraday/delivery STT, charges, and break-even points.</p>
+                    <a href="brokerage-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="glass-card p-8 group hover:-translate-y-2 transition-transform duration-300 glowing-border">
-                    <div class="w-14 h-14 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30 transform group-hover:rotate-12 transition-transform">
-                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                    </div>
-                    <h2 class="text-2xl font-bold mb-3 text-white">CAGR / Absolute</h2>
-                    <p class="text-slate-400 mb-8 h-12">Measure portfolio returns accurately over irregular intervals.</p>
-                    <a href="cagr-calculator.html" class="btn-3d w-full">Measure Returns</a>
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">CAGR / Absolute</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Measure portfolio returns accurately over irregular intervals.</p>
+                    <a href="cagr-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="glass-card p-8 group hover:-translate-y-2 transition-transform duration-300 glowing-border">
-                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-purple-500/30 transform group-hover:rotate-12 transition-transform">
-                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                    </div>
-                    <h2 class="text-2xl font-bold mb-3 text-white">Position Sizing</h2>
-                    <p class="text-slate-400 mb-8 h-12">Strict risk management. Know exactly how many shares to buy.</p>
-                    <a href="position-sizing-calculator.html" class="btn-3d w-full">Manage Risk</a>
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Position Sizing</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Strict risk management. Know exactly how many shares to buy.</p>
+                    <a href="position-sizing-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
                 </div>
 
-            </div>
-        </section>
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">SIP Calculator</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate returns for Systematic Investment Plans.</p>
+                    <a href="sip-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">LTCG/STCG Tax</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate Capital Gains Tax on Equity using latest 12.5% rules.</p>
+                    <a href="ltcg-stcg-tax-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Indexation</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate indexed cost of acquisition for property/gold.</p>
+                    <a href="indexation-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Compound Interest</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate exact future value of an investment over time.</p>
+                    <a href="compound-interest-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Goal-Based Planner</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Find out exactly how much you need to invest monthly to reach a goal.</p>
+                    <a href="goal-based-planner.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Dividend Tax</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Estimate taxes on dividend income based on your slab.</p>
+                    <a href="dividend-tax-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">STT Estimator</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Estimate Securities Transaction Tax strictly.</p>
+                    <a href="stt-estimator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Margin & Leverage</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate total buying power based on broker leverage.</p>
+                    <a href="margin-leverage-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Risk-Reward Ratio</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Analyze the potential ratio of a trade setup.</p>
+                    <a href="risk-reward-ratio.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Stop-Loss & Target</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Determine exact exit prices based on percentage risk.</p>
+                    <a href="stop-loss-target-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Stock Average</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate average price after multiple buys.</p>
+                    <a href="stock-average-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Breakeven</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Determine the exact exit price to incur zero loss.</p>
+                    <a href="breakeven-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Profit/Loss</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Simple raw P&L calculator.</p>
+                    <a href="profit-loss-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Options P&L</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate profit/loss for Options trades.</p>
+                    <a href="options-pnl-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Futures P&L</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate profit/loss for Futures trades.</p>
+                    <a href="futures-pnl-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">P/E Ratio</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Price to Earnings Ratio.</p>
+                    <a href="pe-ratio-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">P/B Ratio</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Price to Book Ratio.</p>
+                    <a href="pb-ratio-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Dividend Yield</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Annual Dividend Yield percentage.</p>
+                    <a href="dividend-yield-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">EPS</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Earnings Per Share.</p>
+                    <a href="eps-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">ROE & ROCE</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Return on Equity & Capital Employed.</p>
+                    <a href="roe-roce-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">DCF / Intrinsic Value</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Discounted Cash Flow to find Intrinsic Value.</p>
+                    <a href="dcf-intrinsic-value-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Portfolio Allocation</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Breakdown your portfolio into percentages.</p>
+                    <a href="portfolio-allocation-breakdown.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">Portfolio Rebalancing</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Determine how much to buy/sell to hit target weights.</p>
+                    <a href="portfolio-rebalancing-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+                <div class="glass-card p-6 group hover:-translate-y-1 transition-transform duration-300 glowing-border shadow-md">
+                    <h2 class="text-xl font-bold mb-2 text-white">XIRR Calculator</h2>
+                    <p class="text-slate-400 mb-6 text-sm h-10">Calculate annualized return for cashflows.</p>
+                    <a href="xirr-calculator.html" class="btn-3d w-full text-sm py-2">Open Tool</a>
+                </div>
+
+</div>
+</section>
     </main>
 
-        <footer class="border-t border-slate-800 bg-slate-900/80 backdrop-blur-md z-50 mt-auto">
+        <footer class="border-t border-zinc-900 bg-zinc-950/80 backdrop-blur-md z-50 mt-auto">
         <div class="max-w-7xl mx-auto px-6 py-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-sm">
                 <div>
@@ -170,28 +302,28 @@
                 <div>
                     <h3 class="font-bold text-white mb-4">Tools</h3>
                     <ul class="space-y-2 text-slate-500">
-                        <li><a href="brokerage-calculator.html" class="hover:text-blue-400">Brokerage Calculator</a></li>
-                        <li><a href="cagr-calculator.html" class="hover:text-blue-400">CAGR Calculator</a></li>
-                        <li><a href="position-sizing-calculator.html" class="hover:text-blue-400">Position Sizing</a></li>
+                        <li><a href="brokerage-calculator.html" class="hover:text-amber-400">Brokerage Calculator</a></li>
+                        <li><a href="cagr-calculator.html" class="hover:text-amber-400">CAGR Calculator</a></li>
+                        <li><a href="position-sizing-calculator.html" class="hover:text-amber-400">Position Sizing</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="font-bold text-white mb-4">Company</h3>
                     <ul class="space-y-2 text-slate-500">
-                        <li><a href="about.html" class="hover:text-blue-400">About Us</a></li>
-                        <li><a href="contact.html" class="hover:text-blue-400">Contact</a></li>
+                        <li><a href="about.html" class="hover:text-amber-400">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-amber-400">Contact</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="font-bold text-white mb-4">Legal &amp; Compliance</h3>
                     <ul class="space-y-2 text-slate-500">
-                        <li><a href="privacy-policy.html" class="hover:text-blue-400">Privacy Policy</a></li>
-                        <li><a href="terms-of-service.html" class="hover:text-blue-400">Terms of Service</a></li>
-                        <li><a href="disclaimer.html" class="hover:text-blue-400 font-bold text-slate-400">Financial Disclaimer</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-amber-400">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html" class="hover:text-amber-400">Terms of Service</a></li>
+                        <li><a href="disclaimer.html" class="hover:text-amber-400 font-bold text-slate-400">Financial Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs font-semibold">
+            <div class="border-t border-zinc-900 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs font-semibold">
                 <p>&copy; 2026 TradeMath Terminal. All rights reserved.</p>
                 <p class="mt-4 md:mt-0">Not SEBI Registered. For educational purposes only.</p>
             </div>
